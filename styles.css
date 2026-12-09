@@ -457,7 +457,7 @@ img.footer-brand{height:48px;width:auto;max-width:90px;margin-bottom:0.75rem}
   .nav-inner{grid-template-columns:1fr auto}
   .nav-links{display:none}
   .nav-right .nav-btn,.nav-right .nav-btn-primary{display:none}
-  .hamburger{display:flex}
+  .hamburger{display:flex;padding:14px 11px;margin:-6px -3px}
   .mobile-menu{top:62px}
   .nav-logo img{height:56px}
   .social-float{display:none}
