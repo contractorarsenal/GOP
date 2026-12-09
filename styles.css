@@ -55,7 +55,7 @@ section{padding:5rem 2rem}
 .pill-green{background:rgba(39,163,81,0.18);border:1px solid rgba(39,163,81,0.4);color:var(--green3)}
 
 /* PAGE HERO — inner pages (about, services, contact) */
-.page-hero{padding-top:7rem;padding-bottom:4rem;background:var(--dark1) url('https://github.com/user-attachments/assets/00d56edd-0ed4-4148-94b9-dff7211c17cb') center/cover no-repeat;position:relative;overflow:hidden}
+.page-hero{padding-top:7rem;padding-bottom:4rem;background:var(--dark1) url('/img/00d56edd.webp') center/cover no-repeat;position:relative;overflow:hidden}
 .page-hero::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(160deg,rgba(4,16,8,0.78) 0%,rgba(8,28,14,0.62) 50%,rgba(4,16,8,0.78) 100%)}
 .page-hero-inner{max-width:760px;margin:0 auto;text-align:center;position:relative;z-index:3;padding:0 2rem}
 .page-hero-inner h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.18;color:#fff;letter-spacing:-0.02em;margin-bottom:1rem;text-shadow:2px 4px 16px rgba(0,0,0,0.4)}
@@ -90,7 +90,7 @@ section{padding:5rem 2rem}
 /* HERO */
 #hero{
   padding-top:7rem;padding-bottom:4rem;
-  background:var(--dark1) url('https://github.com/user-attachments/assets/edc5689a-cc10-43bc-8f87-94d6bda41c6c') center/cover no-repeat;
+  background:var(--dark1) url('/img/edc5689a.webp') center/cover no-repeat;
   position:relative;overflow:hidden;
 }
 /* Crossfade slideshow layers — sit between static fallback bg and overlay */
