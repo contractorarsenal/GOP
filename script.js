@@ -4,31 +4,43 @@ document.addEventListener('DOMContentLoaded', function() {
 (function(){
   var isMobile=window.innerWidth<=768;
   var imgs=isMobile?[
-    'https://github.com/user-attachments/assets/edc5689a-cc10-43bc-8f87-94d6bda41c6c',
-    'https://github.com/user-attachments/assets/594c9943-683b-40e5-8a3e-a8ce4863684b',
-    'https://github.com/user-attachments/assets/2580df62-14e5-4881-a9ec-a0139858db0a',
-    'https://github.com/user-attachments/assets/76ce2e78-4462-41d4-82ba-4cb5584ec370',
-    'https://github.com/user-attachments/assets/deedef0b-42ae-4114-9a8f-1952c4f5044b',
-    'https://github.com/user-attachments/assets/c3b91a44-8db6-40e8-a0db-5de35dd7b4cf'
+    '/img/edc5689a.webp',
+    '/img/594c9943.webp',
+    '/img/2580df62.webp',
+    '/img/76ce2e78.webp',
+    '/img/deedef0b.webp',
+    '/img/c3b91a44.webp'
   ]:[
-    'https://github.com/user-attachments/assets/00d56edd-0ed4-4148-94b9-dff7211c17cb',
-    'https://github.com/user-attachments/assets/b0e66ae2-42a5-4ac5-bdb1-d88221c6ab3a'
+    '/img/00d56edd.webp',
+    '/img/b0e66ae2.webp'
   ];
   var container=document.getElementById('heroSlides');
   if(!container) return;
-  var slides=imgs.map(function(src){
+  // Only the first slide is downloaded with the page. Each later slide is fetched just before it is shown,
+  // so a phone spends its bandwidth on what is on screen first.
+  var slides=imgs.map(function(src,i){
     var d=document.createElement('div');
     d.className='hero-slide';
-    d.style.backgroundImage='url('+src+')';
+    if(i===0) d.style.backgroundImage='url('+src+')';
     container.appendChild(d);
     return d;
   });
+  function prepare(i){
+    if(!slides[i].style.backgroundImage) slides[i].style.backgroundImage='url('+imgs[i]+')';
+  }
   var cur=0;
   slides[0].classList.add('active');
+  if(slides.length<2) return;
+  window.addEventListener('load',function(){
+    setTimeout(function(){prepare(1);},2000);
+  });
   setInterval(function(){
+    var next=(cur+1)%slides.length;
+    prepare(next);
     slides[cur].classList.remove('active');
-    cur=(cur+1)%slides.length;
+    cur=next;
     slides[cur].classList.add('active');
+    prepare((cur+1)%slides.length);
   },6000);
 })();
 
