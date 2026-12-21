@@ -22,3 +22,6 @@ gitignore.txt
 .assetsignore
 worker.js
 wrangler.jsonc
+
+# Blog article template (reference only, never served)
+blog/_template.html
